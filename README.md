@@ -4,14 +4,14 @@ An opinionated **software development skill** that generates human-reviewable ~~
 
 ## Optimized for human readability
 
-A human can only read so many lines of code before they go "LGTM" on a PR without figuring out what it does. Now it's worse: AI can easily write thousands of lines in minutes.
+A human can only read so many lines of code before they go "LGTM" on a PR without figuring out what it does. Now it's worse: AI agent can easily write thousands of lines in minutes.
 
 `micro-spec` solves that by telling your AI agent to keep each task small, so small that you can probably **review the code yourself and verify the underlying logic** before it ships. It does that in two ways:
 
 - Limiting the size of the spec document being generated
 - Limiting the size of the code being generated (inspired by Google's [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html) approach)
 
-And it does more than just give the AI word/line counts. `micro-spec` comes with opinionated suggestions on how the AI should write a spec that makes the human understand what's going on, adopting ideas from leading frameworks like the [C4 model](https://c4model.com/) and [Simplified Technical English](https://asd-ste100.org/).
+And it does more than just give the AI agent a word/line count. `micro-spec` comes with opinionated suggestions on how the AI agent should write a spec that makes the human understand what's going on, adopting ideas from leading frameworks like the [C4 model](https://c4model.com/) and [Simplified Technical English](https://asd-ste100.org/).
 
 ## Works for a single task, a user story, as well as the whole project from start to finish, in your own project or someone else's
 
@@ -46,14 +46,14 @@ Requires [gh-cli](https://cli.github.com/) with [stack-pr plugin](https://github
 
 ## Getting started with `micro-spec`
 
-Prompt the agent based on what you're working on:
+Prompt the AI agent based on what you're working on:
 
 ### Working on a simple task
 
 Use `plan` mode to let your agent present its implementation plan right in the reply, just like the "Plan" mode in most agentic coding tools. For example:
 
 ```
-plan implementation for adding...
+plan implementation for <a task/goal you are trying to complete>
 ```
 
 The AI agent starts implementing it after you approve the plan.
@@ -69,12 +69,12 @@ use micro-spec to spec this story: <story link or paste>
 After you are happy with the specification, tell your AI agent how much you want it to work on its own:
 
 ```
-work on <change>              # One task per session
-afk on <change>               # All tasks within one section*
+work on <change>              # One task per turn
+afk on <change>               # All tasks within one turn*
 resolve review on <change>    # You/someone else comments on the PRs and the AI agent resolves them on the corresponding branch
 ```
 
-*`afk` builds the tasks in order as [stacked PRs](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs). It stops only on real blockers that stop it from implementing further.
+*`afk` mode lets your AI agent implement all the tasks in the change in order as [stacked PRs](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs). It stops when there's real blockers that prevent it from implementing further.
 
 ### Starting a new project from scratch
 
@@ -82,7 +82,7 @@ resolve review on <change>    # You/someone else comments on the PRs and the AI 
 bootstrap this project: <describe your idea here, no matter how clear or vague it is>
 ```
 
-After AI finishes discussing the bootstrap with you, you can start your project in any way you want above. Or, if you are feeling the ***vibe*** and you want AI to reach the finish line on its own:
+After AI agent finishes discussing the bootstrap with you, you can start your project in any way you like above. Or, if you are feeling the ***vibe*** and you want AI agent to reach the finish line on its own:
 
 ```
 vibe
